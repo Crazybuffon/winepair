@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="WinePair — an open agentic wine website. Ask the assistant for a food pairing, a WSET-style tasting note, or help building a tasting plan from a 14-wine demo cellar.">
+    <title>WinePair · Open Agentic Wine Website</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <link rel="agent-network" href="agent-manifest.json">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <b>🍷 WinePair</b>
+      <span class="badge">Open Agentic Web Challenge · Devpost</span>
+    </header>
+    <main>
+      <section id="welcome" aria-labelledby="welcome-heading">
+        <p class="eyebrow">An open agentic website — no server, no account, no wallet</p>
+        <h1 id="welcome-heading">Tonight's dinner, meet its wine</h1>
+        <p id="about-note">WinePair is a demo wine cellar built by Situ Chenyang (WSET Level 3, 2018; WSET Diploma in progress). Pick a dish and get a pairing with the reason — acidity, tannin, sweetness and body — or ask the assistant below. Everything on this page is a demonstration: stock counts are demo figures, no wine is sold and no payment is taken.</p>
+        <p id="basis-note">Pairing basis: WSET food-and-wine logic. High acidity cuts fat and refreshes spice; tannin needs fat and protein; a little sweetness tames chilli heat; body should match the richness of the dish. The assistant only reports what the page's own data says — it never invents a price, a stock level or a tasting note.</p>
+        <p id="limits-note">What this site cannot do: sell or ship wine, take payment, check live shop stock, book a table, or give medical or allergy advice. Prices are indicative retail ranges in CNY from the demo cellar list. For anything it cannot do, the assistant says so plainly.</p>
+      </section>
+
+      <section id="pairing" aria-labelledby="pairing-heading">
+        <h2 id="pairing-heading">Find a pairing</h2>
+        <label for="dish-select">Choose a dish</label>
+        <select id="dish-select"></select>
+        <button id="recommend-btn" type="button">Recommend wines</button>
+        <div id="recommendation" aria-live="polite"></div>
+      </section>
+
+      <section id="dinner" aria-labelledby="dinner-heading">
+        <h2 id="dinner-heading">Plan a whole dinner</h2>
+        <p id="dinner-note">Pick the dishes, say how many guests, and get a menu plan: the best wine for each dish and how many bottles to open. One bottle pours about five glasses; one glass per guest per course. Ask the assistant to do the same, or to add the wines to your tasting list and save the plan.</p>
+        <form id="dinner-form">
+          <fieldset>
+            <legend>Choose dishes</legend>
+            <div id="dinner-dishes"></div>
+          </fieldset>
+          <label for="dinner-guests">Guests</label>
+          <input id="dinner-guests" name="dinner-guests" type="number" min="1" max="20" value="6">
+          <button id="plan-dinner-btn" type="submit">Plan the dinner</button>
+        </form>
+        <div id="dinner-plan" aria-live="polite"></div>
+        <p id="dinner-status" role="status"></p>
+      </section>
+
+      <section id="cellar" aria-labelledby="cellar-heading">
+        <h2 id="cellar-heading">The cellar — 14 wines</h2>
+        <p id="cellar-note">Prices are indicative retail ranges (CNY). Stock is demo stock, not live inventory. Barolo is shown out of stock on purpose: the assistant must say so instead of recommending it.</p>
+        <div id="wine-items"></div>
+      </section>
+
+      <section id="tasting" aria-labelledby="tasting-heading">
+        <h2 id="tasting-heading">Your tasting list</h2>
+        <p id="empty-tasting">Your tasting list is empty. Add wines from the cellar, or ask the assistant to add them.</p>
+        <ul id="tasting-items"></ul>
+        <p>Total: <span id="tasting-total">0 bottle(s)</span></p>
+        <form id="plan-form">
+          <label for="visitor-name">Your name</label>
+          <input id="visitor-name" name="visitor-name" type="text" autocomplete="name" maxlength="80">
+          <label for="occasion">Occasion</label>
+          <input id="occasion" name="occasion" type="text" maxlength="120" placeholder="For example: family dinner">
+          <button id="save-plan" type="submit">Save tasting plan</button>
+        </form>
+        <p id="tasting-status" role="status"></p>
+      </section>
+
+      <section id="confirmation" class="confirmation" aria-labelledby="confirmation-heading" tabindex="-1" hidden>
+        <p class="eyebrow">Saved in this tab only</p>
+        <h2 id="confirmation-heading">Tasting plan saved!</h2>
+        <p id="plan-summary"></p>
+        <ul id="plan-items"></ul>
+        <p id="plan-total"></p>
+        <p>This plan is a demo record. Refreshing the page clears it. Nothing is ordered, paid or delivered.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask WinePair</h2>
+        <p>Ask about any wine, its tasting note and stock, ask for a pairing for tonight's dish, or let the assistant build your tasting list and save a tasting plan. It runs in your browser, on the AI provider key you choose below — this site never pays for, or sees, your key.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>WinePair · an open agentic wine website · Built for the Open Agentic Web Challenge (Cognizant × MIT Media Lab NANDA × Mozilla) · Demo data only · Pairing rules as open data: <a href="pairing-rules.json">pairing-rules.json</a> · Agent network: <a href="winepair.network.json">winepair.network.json</a> · Other agent sites can call the cellar, the pairings and the rules through this site's action bridge.</footer>
+  </body>
+</html>

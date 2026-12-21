@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "winepair",
+        "winepair_assistant"
+      ],
+      "front_man": "winepair_assistant",
+      "network": "winepair",
+      "url": "winepair"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

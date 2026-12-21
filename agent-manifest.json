@@ -1,0 +1,83 @@
+{
+    "actions": {
+        "agentTools": [
+            "get_cellar_state",
+            "plan_dinner_menu",
+            "recommend_pairing",
+            "add_to_tasting_list",
+            "set_tasting_quantities",
+            "save_tasting_plan"
+        ],
+        "bridge": "./bridge/action-bridge.html",
+        "module": "./site-actions.js",
+        "version": 1
+    },
+    "agent_mcp": {
+        "available": false,
+        "front_man": "winepair_assistant",
+        "network": "winepair",
+        "protocol": "nsdeploy-agent-mcp/v1",
+        "reason": "This is a static bundle; a public MCP facade requires an application host."
+    },
+    "allowed_peers": [],
+    "brand": "WinePair Assistant",
+    "deployment": {
+        "browser_mock": false,
+        "direct_byok": true,
+        "direct_mcp_requires_cors": true,
+        "mode": "static",
+        "public_mcp_facade": false,
+        "self_contained_runtime": true
+    },
+    "linking": {
+        "exports": [
+            {
+                "aliases": [
+                    "winepair",
+                    "winepair_assistant"
+                ],
+                "front_man": "winepair_assistant",
+                "network": "winepair",
+                "url": "winepair"
+            }
+        ],
+        "imports": [],
+        "link_updates": {
+            "mode": "browser-local"
+        },
+        "protocol": "nsdeploy-link/v1"
+    },
+    "llm_router": {
+        "base_url": "https://api.otari.ai/api/v1",
+        "byok_router": "https://api.otari.ai/api/v1",
+        "mock": false
+    },
+    "networks": [
+        {
+            "description": "Ask about 14 wines, their tasting notes and demo stock, get a food pairing with the reason, plan a whole dinner (wine per dish plus bottles for the guests), build a tasting list and save a tasting plan. The dinner planner agent handles whole-evening requests.",
+            "front_man": "winepair_assistant",
+            "hocon": "./winepair.network.json",
+            "name": "winepair",
+            "sample_queries": [
+                "Which wine goes best with mala hotpot, and why?",
+                "What does the Barolo taste like, and is it in stock?",
+                "Plan a dinner for 8 guests: mala hotpot, Peking roast duck and steak — which wines, and how many bottles?",
+                "Add two bottles of Champagne and one Chablis to my tasting list.",
+                "Save my tasting plan for a family dinner. My name is Alex.",
+                "Can you sell me a bottle and ship it to Singapore?",
+                "What is the cheapest wine you have?"
+            ],
+            "tags": [
+                "agentified-website"
+            ]
+        }
+    ],
+    "peer_policy": {
+        "deny_origins": [],
+        "mode": "closed",
+        "note": "Local agents and page-local actions only. No partner sites are called."
+    },
+    "theme": {
+        "primary": "#7a1e2b"
+    }
+}

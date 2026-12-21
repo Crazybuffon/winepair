@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "name": "WinePair WSET pairing rules",
+  "basis": "WSET food-and-wine logic. High acidity cuts fat and refreshes spice; tannin needs fat and protein; a little sweetness tames chilli heat; body should match the richness of the dish.",
+  "glassesPerBottle": 5,
+  "scoring": [
+    {
+      "when": "High acidity (medium–high or high) with a high-fat dish",
+      "points": 2,
+      "reason": "high acidity cuts the fat"
+    },
+    {
+      "when": "Tannin medium or higher with a high-fat dish",
+      "points": 2,
+      "reason": "tannin is softened by fat and protein"
+    },
+    {
+      "when": "Sweetness other than dry with a hot, spicy dish",
+      "points": 2,
+      "reason": "a touch of sweetness tames the heat"
+    },
+    {
+      "when": "Tannin medium–high or higher with a hot, spicy dish",
+      "points": -2,
+      "reason": "heavy tannin turns bitter with chilli"
+    },
+    {
+      "when": "High acidity (medium–high or high) with a hot, spicy dish",
+      "points": 1,
+      "reason": "acidity refreshes the palate"
+    },
+    {
+      "when": "Full body with a rich dish",
+      "points": 1,
+      "reason": "full body matches a rich dish"
+    },
+    {
+      "when": "Light body with a delicate dish",
+      "points": 1,
+      "reason": "light body suits a delicate dish"
+    },
+    {
+      "when": "Sparkling wine with a dish that is not low-fat",
+      "points": 1,
+      "reason": "bubbles cleanse the palate"
+    },
+    {
+      "when": "Wine out of stock",
+      "points": 0,
+      "reason": "Out of stock in this demo cellar; never recommended."
+    }
+  ],
+  "wines": [
+    {
+      "id": "champagne",
+      "name": "Champagne",
+      "type": "Sparkling white",
+      "body": "light–medium",
+      "acidity": "high",
+      "tannin": "low",
+      "sweetness": "dry",
+      "notes": "Green apple, lemon, toasted bread, almond",
+      "pairsWith": "Fried food, dim sum, sushi, poached chicken"
+    },
+    {
+      "id": "chablis",
+      "name": "Chablis",
+      "type": "Dry white",
+      "body": "light–medium",
+      "acidity": "high",
+      "tannin": "low",
+      "sweetness": "dry",
+      "notes": "Lemon, green apple, oyster shell, mineral",
+      "pairsWith": "Steamed fish, oysters, sushi, Cantonese dim sum"
+    },
+    {
+      "id": "mosel-riesling",
+      "name": "Mosel Riesling",
+      "type": "Dry / off-dry white",
+      "body": "light",
+      "acidity": "high",
+      "tannin": "low",
+      "sweetness": "dry–off-dry",
+      "notes": "Lime, white peach, honey, petrol (aged)",
+      "pairsWith": "Mala hotpot, boiled fish, Sichuan dishes, Thai food"
+    },
+    {
+      "id": "nz-sauvignon-blanc",
+      "name": "New Zealand Sauvignon Blanc",
+      "type": "Dry white",
+      "body": "light",
+      "acidity": "high",
+      "tannin": "low",
+      "sweetness": "dry",
+      "notes": "Passion fruit, cut grass, grapefruit",
+      "pairsWith": "Salad, steamed fish, dim sum, cold dishes"
+    },
+    {
+      "id": "burgundy-chardonnay",
+      "name": "Burgundy Chardonnay",
+      "type": "Dry white",
+      "body": "medium–full",
+      "acidity": "medium–high",
+      "tannin": "low",
+      "sweetness": "dry",
+      "notes": "Lemon, butter, hazelnut, vanilla (oaked)",
+      "pairsWith": "Roast duck, creamy pasta, poached chicken, lobster"
+    },
+    {
+      "id": "burgundy-pinot-noir",
+      "name": "Burgundy Pinot Noir",
+      "type": "Dry red",
+      "body": "light–medium",
+      "acidity": "high",
+      "tannin": "low–medium",
+      "sweetness": "dry",
+      "notes": "Red cherry, strawberry, mushroom, forest floor",
+      "pairsWith": "Roast duck, poached chicken, mushroom pasta, salmon"
+    },
+    {
+      "id": "bordeaux-left-bank",
+      "name": "Bordeaux Left Bank",
+      "type": "Dry red",
+      "body": "medium–full",
+      "acidity": "medium",
+      "tannin": "high",
+      "sweetness": "dry",
+      "notes": "Blackcurrant, cedar, pencil lead, tobacco",
+      "pairsWith": "Steak, braised pork, roast lamb, hard cheese"
+    },
+    {
+      "id": "barolo",
+      "name": "Barolo",
+      "type": "Dry red",
+      "body": "full",
+      "acidity": "high",
+      "tannin": "high",
+      "sweetness": "dry",
+      "notes": "Rose, cherry, tar, truffle",
+      "pairsWith": "Truffle pasta, braised meat, roast meat, aged cheese"
+    },
+    {
+      "id": "rioja",
+      "name": "Rioja",
+      "type": "Dry red",
+      "body": "medium",
+      "acidity": "medium",
+      "tannin": "medium",
+      "sweetness": "dry",
+      "notes": "Red cherry, vanilla, coconut, leather",
+      "pairsWith": "Roast meat, ham, pasta, cheese"
+    },
+    {
+      "id": "rhone-syrah",
+      "name": "Northern Rhône Syrah",
+      "type": "Dry red",
+      "body": "medium–full",
+      "acidity": "medium",
+      "tannin": "medium–high",
+      "sweetness": "dry",
+      "notes": "Blackberry, black pepper, violet, smoke",
+      "pairsWith": "Roast lamb, steak, Sichuan roast meat, barbecue"
+    },
+    {
+      "id": "prosecco",
+      "name": "Prosecco",
+      "type": "Sparkling white",
+      "body": "light",
+      "acidity": "medium–high",
+      "tannin": "low",
+      "sweetness": "dry–off-dry",
+      "notes": "Green apple, pear, white flowers",
+      "pairsWith": "Aperitif, dim sum, fried food, light bites"
+    },
+    {
+      "id": "moscato-dasti",
+      "name": "Moscato d'Asti",
+      "type": "Sweet sparkling",
+      "body": "light",
+      "acidity": "medium",
+      "tannin": "low",
+      "sweetness": "sweet",
+      "notes": "Lychee, grape, orange blossom",
+      "pairsWith": "Dessert, fruit, mildly spicy Sichuan, afternoon tea"
+    },
+    {
+      "id": "gewurztraminer",
+      "name": "Alsace Gewürztraminer",
+      "type": "Dry / off-dry white",
+      "body": "medium–full",
+      "acidity": "medium",
+      "tannin": "low",
+      "sweetness": "dry–off-dry",
+      "notes": "Lychee, rose, ginger, spice",
+      "pairsWith": "Mala hotpot, Sichuan dishes, Southeast Asian food, roast duck"
+    },
+    {
+      "id": "pinot-grigio",
+      "name": "Pinot Grigio",
+      "type": "Dry white",
+      "body": "light",
+      "acidity": "medium–high",
+      "tannin": "low",
+      "sweetness": "dry",
+      "notes": "Lemon, pear, white flowers",
+      "pairsWith": "Steamed fish, salad, dim sum, cold dishes"
+    }
+  ],
+  "dishes": [
+    {
+      "id": "roast-duck",
+      "name": "Peking roast duck",
+      "richness": "high",
+      "spice": "none",
+      "fat": "high",
+      "sweetness": "low"
+    },
+    {
+      "id": "steamed-bass",
+      "name": "Steamed sea bass",
+      "richness": "low",
+      "spice": "none",
+      "fat": "low",
+      "sweetness": "low"
+    },
+    {
+      "id": "mala-hotpot",
+      "name": "Mala hotpot",
+      "richness": "high",
+      "spice": "hot",
+      "fat": "medium",
+      "sweetness": "low"
+    },
+    {
+      "id": "boiled-fish",
+      "name": "Sichuan boiled fish",
+      "richness": "medium",
+      "spice": "hot",
+      "fat": "medium",
+      "sweetness": "low"
+    },
+    {
+      "id": "dim-sum",
+      "name": "Cantonese dim sum",
+      "richness": "low",
+      "spice": "none",
+      "fat": "medium",
+      "sweetness": "low"
+    },
+    {
+      "id": "sushi",
+      "name": "Sushi and sashimi",
+      "richness": "low",
+      "spice": "none",
+      "fat": "low",
+      "sweetness": "low"
+    },
+    {
+      "id": "steak",
+      "name": "Grilled steak",
+      "richness": "high",
+      "spice": "none",
+      "fat": "high",
+      "sweetness": "low"
+    },
+    {
+      "id": "braised-pork",
+      "name": "Braised pork belly",
+      "richness": "high",
+      "spice": "none",
+      "fat": "high",
+      "sweetness": "medium"
+    },
+    {
+      "id": "roast-lamb",
+      "name": "Roast lamb",
+      "richness": "high",
+      "spice": "mild",
+      "fat": "high",
+      "sweetness": "low"
+    },
+    {
+      "id": "truffle-pasta",
+      "name": "Truffle pasta",
+      "richness": "high",
+      "spice": "none",
+      "fat": "high",
+      "sweetness": "low"
+    },
+    {
+      "id": "poached-chicken",
+      "name": "Poached chicken (white-cut)",
+      "richness": "low",
+      "spice": "none",
+      "fat": "low",
+      "sweetness": "low"
+    },
+    {
+      "id": "cheese-platter",
+      "name": "Cheese platter",
+      "richness": "high",
+      "spice": "none",
+      "fat": "high",
+      "sweetness": "low"
+    }
+  ]
+}
